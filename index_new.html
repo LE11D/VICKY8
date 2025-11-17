@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Vicky - Accueil</title>
+    <meta name="description" content="Découvrez les délicieuses crêpes et la collection de vêtements tendance de la Boutique Vicky.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/96/000000/pancake.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barre de chargement -->
+    <div class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <div id="navbar"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bienvenue chez Boutique Vicky</h1>
+                <p>Découvrez nos délicieuses crêpes et notre collection de vêtements tendance</p>
+                <div class="hero-buttons">
+                    <a href="crepes.html" class="btn btn-primary">Nos Crêpes</a>
+                    <a href="#featured" class="btn btn-secondary">Découvrir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section À propos -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Histoire</h2>
+                    <p>Depuis 2010, la Boutique Vicky enchante les papilles des amateurs de crêpes avec des recettes traditionnelles et innovantes. Notre passion pour les produits de qualité et notre savoir-faire artisanal font toute la différence.</p>
+                    <a href="#" class="btn">En savoir plus</a>
+                </div>
+                <div class="about-image">
+                    <img src="Pâte a crêpe 7 a  2500.jpeg" alt="Préparation de crêpes" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Produits phares -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Spécialités</h2>
+                <p>Découvrez nos meilleures ventes</p>
+            </div>
+            
+            <div class="featured-grid">
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../crepe de ble noir cacao 7 a 2500.jpeg" alt="Crêpe au chocolat" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-product="Crêpe Chocolat">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Crêpe Chocolat</h3>
+                        <p class="price">7,00 €</p>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../crêpe-suzette 7 a 3500.jpg" alt="Crêpe Suzette" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-product="Crêpe Suzette">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Crêpe Suzette</h3>
+                        <p class="price">8,50 €</p>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../crêpe au nutella 7 a  2500.jpeg" alt="Crêpe Nutella" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-product="Crêpe Nutella">Ajouter au panier</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Crêpe Nutella</h3>
+                        <p class="price">7,50 €</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="crepes.html" class="btn">Voir tout le menu</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Témoignages -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ce que disent nos clients</h2>
+                <p>Découvrez les avis de nos clients satisfaits</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Les meilleures crêpes que j'ai jamais goûtées ! Un vrai délice à chaque bouchée."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Marie D." loading="lazy">
+                            <div>
+                                <h4>Marie D.</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Instagram -->
+    <section class="instagram-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Suivez-nous sur Instagram</h2>
+                <p>@BoutiqueVicky</p>
+            </div>
+            
+            <div class="instagram-grid">
+                <div class="instagram-item">
+                    <img src="Pâte a crêpe 7 a  2500.jpeg" alt="Instagram post 1" loading="lazy">
+                    <div class="instagram-overlay">
+                        <a href="#" aria-label="Voir sur Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crepe de ble noir cacao 7 a 2500.jpeg" alt="Instagram post 2" loading="lazy">
+                    <div class="instagram-overlay">
+                        <a href="#" aria-label="Voir sur Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crêpe-suzette 7 a 3500.jpg" alt="Instagram post 3" loading="lazy">
+                    <div class="instagram-overlay">
+                        <a href="#" aria-label="Voir sur Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crêpe au nutella 7 a  2500.jpeg" alt="Instagram post 4" loading="lazy">
+                    <div class="instagram-overlay">
+                        <a href="#" aria-label="Voir sur Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Charger la navigation et le footer
+        $(function(){
+            $("#navbar").load("nav.html");
+            $("#footer").load("footer.html");
+        });
+        
+        // Scripts existants
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chargement de la page
+            setTimeout(function() {
+                document.querySelector('.page-loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.page-loader').style.display = 'none';
+                }, 500);
+            }, 1000);
+            
+            // Bouton retour en haut
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.display = 'block';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Menu mobile
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // Gestion du panier
+            let cartCount = 0;
+            const cartCountElement = document.querySelector('.cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    cartCount++;
+                    if (cartCountElement) {
+                        cartCountElement.textContent = cartCount;
+                    }
+                    // Animation d'ajout au panier
+                    this.textContent = 'Ajouté !';
+                    setTimeout(() => {
+                        this.textContent = 'Ajouter au panier';
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,116 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>CryptoDemo – Simulation d'achat de cryptos (démo)</title>
-  <meta name="description" content="CryptoDemo est une application démo pour simuler l'achat de cryptomonnaies, suivre un historique et gérer des transactions (Déposer/Retirer)." />
-  <meta name="keywords" content="crypto, cryptomonnaie, simulation, investissement, démo, transaction, historique" />
-  <link rel="canonical" href="https://example.com/" />
-  <meta name="theme-color" content="#0b1020" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Vicky - Crêpes & Vêtements</title>
+    <meta name="description" content="Boutique Vicky : crêpes gourmandes et vêtements tendance. Commande rapide, paiement sécurisé et validation par WhatsApp." />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="CryptoDemo – Simulation d'achat de cryptos" />
-  <meta property="og:description" content="Simulez l'achat de 15 cryptos, suivez l'historique avec décompte, export CSV et transactions réseau." />
-  <meta property="og:url" content="https://example.com/" />
-  <meta property="og:image" content="/assets/icons/og-image.svg" />
+    <!-- Police & icônes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CryptoDemo – Simulation d'achat de cryptos" />
-  <meta name="twitter:description" content="Simulez l'achat de 15 cryptos, suivez l'historique avec décompte, export CSV et transactions réseau." />
-  <meta name="twitter:image" content="/assets/icons/og-image.svg" />
-
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "CryptoDemo",
-    "url": "https://example.com/",
-    "description": "Application démo pour simuler l'achat de cryptomonnaies",
-    "inLanguage": "fr-FR",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CryptoDemo"
-    }
-  }
-  </script>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="left">
-      <button id="networksBtn" class="btn ghost">➕ Réseaux</button>
-      <h1 class="brand">CryptoDemo</h1>
-    </div>
-    <nav class="tabs" aria-label="Navigation principale">
-      <button class="tab" data-page="home" aria-current="page">
-        <span class="tab-icon">🏠</span>
-        <span class="tab-label">Home</span>
-      </button>
-      <button class="tab" data-page="crypto">
-        <span class="tab-icon">💰</span>
-        <span class="tab-label">Crypto</span>
-      </button>
-      <button class="tab" data-page="history">
-        <span class="tab-icon">📜</span>
-        <span class="tab-label">Historique</span>
-      </button>
-      <button class="tab" data-page="transaction">
-        <span class="tab-icon">💳</span>
-        <span class="tab-label">Transaction</span>
-      </button>
-    </nav>
-    <div class="actions">
-      <label class="switch"><input id="themeToggle" type="checkbox"><span>🌙</span></label>
-      <label class="switch"><input id="modeToggle" type="checkbox"><span>⏱️ Démo</span></label>
-    </div>
-  </header>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">Boutique Vicky</div>
 
-  <main id="app" class="container"></main>
+            <nav class="nav">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="crepes.html">Crêpes / Nems</a></li>
+                    <li><a href="vetements.html">Vêtements</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
 
-  <footer class="footer">
-    <div class="wrap">
-      <p class="muted">Ceci est une simulation/démo. Les investissements en crypto comportent des risques. Ce site n’est pas un service financier réel.</p>
-      <p class="muted">© <span id="year"></span> CryptoDemo</p>
-    </div>
-  </footer>
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <span></span><span></span><span></span>
+                </button>
 
-  <dialog id="networksDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="networksDialogTitle">
-    <h3 id="networksDialogTitle">Réseaux</h3>
-    <div class="networks">
-      <a href="#" data-network="Orange" class="chip">Orange</a>
-      <a href="#" data-network="Moov" class="chip">Moov</a>
-      <a href="#" data-network="Wave" class="chip">Wave</a>
-    </div>
-    <div class="modal-actions">
-      <button class="btn" id="closeNetworks">Fermer</button>
-    </div>
-  </dialog>
+                <button class="cart-icon" id="openCart" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
 
-  <dialog id="buyDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
-    <h3 id="buyTitle">Acheter</h3>
-    <div class="form">
-      <label>Montant (FCFA)
-        <input id="buyAmount" type="number" min="100" step="100" placeholder="1000" />
-      </label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn ghost" id="buyCancel">Annuler</button>
-      <button class="btn primary" id="buyConfirm">Confirmer</button>
-    </div>
-  </dialog>
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1>Crêpes Gourmandes & Mode Élégante</h1>
+                <p>Commandez vos crêpes préférées et découvrez notre sélection de vêtements tendance, le tout en quelques clics.</p>
+                <div class="hero-actions">
+                    <a href="crepes.html" class="btn btn-primary">Voir les crêpes / nems</a>
+                    <a href="vetements.html" class="btn btn-outline">Voir les vêtements</a>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <span>Commandes<br />WhatsApp</span>
+            </div>
+        </div>
+    </section>
 
-  <dialog id="alertDialog" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="alertMessage">
-    <p id="alertMessage"></p>
-    <div class="modal-actions">
-      <button class="btn" id="alertOk">OK</button>
-    </div>
-  </dialog>
+    <!-- Section Crêpes -->
+    <section id="crepes" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos crêpes</h2>
+                <p>Préparées avec vos ingrédients locaux, illustrées par vos propres photos.</p>
+            </div>
+            <div class="products-grid" id="crepesGrid">
+                <!-- Rempli par script.js -->
+            </div>
+        </div>
+    </section>
 
-  <script src="app.js" defer></script>
+    <!-- Section Vêtements -->
+    <section id="vetements" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos vêtements</h2>
+                <p>Une petite sélection de vêtements modernes pour compléter votre style.</p>
+            </div>
+            <div class="products-grid" id="vetementsGrid">
+                <!-- Rempli par script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="section">
+        <div class="container contact-grid">
+            <div>
+                <h2>Contact & Commandes</h2>
+                <p>Vous pouvez commander directement via WhatsApp. Le panier sera automatiquement transformé en message.</p>
+
+                <ul class="contact-list">
+                    <li><i class="fas fa-phone"></i> <a href="tel:+2250712062419">+225 07 12 06 24 19</a></li>
+                    <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/2250712062419" target="_blank">WhatsApp Boutique Vicky</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> Abidjan, Côte d'Ivoire</li>
+                </ul>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h3>Envoyer un message</h3>
+                <input type="text" id="name" name="name" placeholder="Votre nom" required />
+                <input type="tel" id="phone" name="phone" placeholder="Votre téléphone" required />
+                <textarea id="message" name="message" rows="4" placeholder="Votre message" required></textarea>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> Boutique Vicky. Tous droits réservés.</p>
+            <p class="footer-note">Site simplifié pour commandes rapides. Pas de sous-dossiers, tout est dans ce même dossier.</p>
+        </div>
+    </footer>
+
+    <!-- Panier -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Votre panier</h3>
+                <button class="cart-close" id="closeCart" aria-label="Fermer le panier">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-body" id="cartItems">
+                <!-- articles du panier -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Total :</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button class="btn btn-whatsapp" id="validateCart">
+                    <i class="fab fa-whatsapp"></i> Valider la commande sur WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
 </body>
 </html>
+
+

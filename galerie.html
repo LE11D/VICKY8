@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Boutique Vicky</title>
+    <meta name="description" content="Découvrez notre galerie de crêpes savoureuses et laissez-vous inspirer par nos créations uniques.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Lightbox CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../Pâte a crêpe 7 a  2500.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 0 6rem;
+            margin-bottom: 4rem;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gallery-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 5rem;
+        }
+        
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #e74c3c;
+            background: transparent;
+            color: #e74c3c;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 1;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-category {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0;
+            transform: translateY(20px);
+            transition: transform 0.3s ease 0.1s;
+        }
+        
+        .gallery-item:hover .gallery-title,
+        .gallery-item:hover .gallery-category {
+            transform: translateY(0);
+        }
+        
+        .gallery-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gallery-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-btn:hover {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .gallery-load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .load-more-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .load-more-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .instagram-section {
+            background: #f9f9f9;
+            padding: 4rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .instagram-feed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 1rem;
+        }
+        
+        .instagram-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        
+        .instagram-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-item:hover .instagram-image {
+            transform: scale(1.05);
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-icon {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery-hero p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .gallery-filters {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de chargement -->
+    <div class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <div id="navbar"></div>
+    
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Notre Galerie Crêpes</h1>
+            <p>Découvrez nos délicieuses créations et laissez-vous inspirer par nos spécialités sucrées et salées.</p>
+        </div>
+    </section>
+    
+    <!-- Galerie -->
+    <div class="gallery-container">
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Tout voir</button>
+            <button class="filter-btn" data-filter="sucree">Sucrées</button>
+            <button class="filter-btn" data-filter="salee">Salées</button>
+            <button class="filter-btn" data-filter="speciale">Spécialités</button>
+            <button class="filter-btn" data-filter="sans-gluten">Sans gluten</button>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- Image 1 -->
+            <div class="gallery-item" data-category="sucree">
+                <img src="../crêpe au nutella 7 a  2500.jpeg" alt="Crêpe Nutella Banane" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Crêpe Nutella Banane</h3>
+                    <p class="gallery-category">Sucré</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="../crêpe au nutella 7 a  2500.jpeg" data-lightbox="gallery" data-title="Crêpe Nutella Banane" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="gallery-item" data-category="salee">
+                <img src="https://images.unsplash.com/photo-1541015409466-d88d028d2382" alt="Galette Complète" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Galette Complète</h3>
+                    <p class="gallery-category">Salé</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="https://images.unsplash.com/photo-1541015409466-d88d028d2382" data-lightbox="gallery" data-title="Galette Complète" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="gallery-item" data-category="sucree">
+                <img src="../crepe de ble noir cacao 7 a 2500.jpeg" alt="Crêpe Chocolat-Noisette" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Chocolat-Noisette</h3>
+                    <p class="gallery-category">Sucré</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="../crepe de ble noir cacao 7 a 2500.jpeg" data-lightbox="gallery" data-title="Crêpe Chocolat-Noisette" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 4 -->
+            <div class="gallery-item" data-category="salee">
+                <img src="https://images.unsplash.com/photo-1582716403824-944a0b1b79b6" alt="Galette Forestière" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Forestière</h3>
+                    <p class="gallery-category">Salé</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="https://images.unsplash.com/photo-1582716403824-944a0b1b79b6" data-lightbox="gallery" data-title="Galette Forestière" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 5 -->
+            <div class="gallery-item" data-category="sans-gluten">
+                <img src="../crêpe sucre sans gluten 7 a 2000.jpeg" alt="Crêpe Sans Gluten" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Sans Gluten</h3>
+                    <p class="gallery-category">Sans gluten</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="../crêpe sucre sans gluten 7 a 2000.jpeg" data-lightbox="gallery" data-title="Crêpe Sans Gluten" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 6 -->
+            <div class="gallery-item" data-category="speciale">
+                <img src="../crêpe-suzette 7 a 3500.jpg" alt="Crêpe Suzette" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Suzette</h3>
+                    <p class="gallery-category">Spécialité</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="../crêpe-suzette 7 a 3500.jpg" data-lightbox="gallery" data-title="Crêpe Suzette" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 7 -->
+            <div class="gallery-item" data-category="sucree">
+                <img src="../Pâte a crêpe 7 a  2500.jpeg" alt="Crêpe Beurre-Sucre" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Beurre-Sucre</h3>
+                    <p class="gallery-category">Sucré</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="../Pâte a crêpe 7 a  2500.jpeg" data-lightbox="gallery" data-title="Crêpe Beurre-Sucre" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Image 8 -->
+            <div class="gallery-item" data-category="salee">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Galette Végétarienne" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Végétarienne</h3>
+                    <p class="gallery-category">Salé</p>
+                </div>
+                <div class="gallery-actions">
+                    <button class="gallery-btn" title="Aimer">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <a href="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" data-lightbox="gallery" data-title="Galette Végétarienne" class="gallery-btn" title="Agrandir">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gallery-load-more">
+            <button class="load-more-btn">
+                <i class="fas fa-plus"></i> Voir plus de photos
+            </button>
+        </div>
+    </div>
+    
+    <!-- Section Instagram -->
+    <section class="instagram-section">
+        <div class="container">
+            <h2>Suivez-nous sur Instagram</h2>
+            <p>@BoutiqueVicky</p>
+            
+            <div class="instagram-feed">
+                <div class="instagram-item">
+                    <img src="Pâte a crêpe 7 a  2500.jpeg" alt="Instagram post 1" class="instagram-image">
+                    <a href="#" class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </a>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crepe de ble noir cacao 7 a 2500.jpeg" alt="Instagram post 2" class="instagram-image">
+                    <a href="#" class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </a>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crêpe-suzette 7 a 3500.jpg" alt="Instagram post 3" class="instagram-image">
+                    <a href="#" class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </a>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crêpe au nutella 7 a  2500.jpeg" alt="Instagram post 4" class="instagram-image">
+                    <a href="#" class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </a>
+                </div>
+                <div class="instagram-item">
+                    <img src="../crêpe sucre sans gluten 7 a 2000.jpeg" alt="Instagram post 5" class="instagram-image">
+                    <a href="#" class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <script>
+        // Charger la navigation et le footer
+        $(function(){
+            $("#navbar").load("nav.html");
+            $("#footer").load("footer.html");
+        });
+        
+        // Initialisation de Lightbox
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'showImageNumberLabel': false,
+            'albumLabel': 'Image %1 sur %2'
+        });
+        
+        // Filtrage des images
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Gestion du bouton "Voir plus de photos"
+            const loadMoreBtn = document.querySelector('.load-more-btn');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    // Ici, vous pourriez charger plus d'images via AJAX
+                    alert('Fonctionnalité de chargement supplémentaire à implémenter');
+                });
+            }
+            
+            // Gestion des boutons "Aimer"
+            const likeButtons = document.querySelectorAll('.gallery-btn .fa-heart');
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('far');
+                    this.classList.toggle('fas');
+                    this.style.color = this.classList.contains('fas') ? '#e74c3c' : '';
+                });
+            });
+            
+            // Chargement de la page
+            setTimeout(function() {
+                document.querySelector('.page-loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.page-loader').style.display = 'none';
+                }, 500);
+            }, 800);
+            
+            // Bouton retour en haut
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.display = 'block';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

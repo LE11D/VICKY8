@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Boutique Vicky</title>
+    <meta name="description" content="Contactez-nous pour toute question ou réservation. Notre équipe est à votre écoute pour répondre à vos demandes.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Pâte a crêpe 7 a  2500.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 0 6rem;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .contact-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            background: #f9f9f9;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .contact-info h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e74c3c;
+            display: inline-block;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            background: #e74c3c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            margin: 0 0 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .contact-details p, 
+        .contact-details a {
+            margin: 0;
+            color: #7f8c8d;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-details a:hover {
+            color: #e74c3c;
+        }
+        
+        .opening-hours {
+            margin-top: 3rem;
+        }
+        
+        .opening-hours h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .hours-table tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-table td {
+            padding: 0.8rem 0;
+            color: #555;
+        }
+        
+        .day {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .hours {
+            text-align: right;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: #e74c3c;
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .contact-form h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e74c3c;
+            display: inline-block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #e74c3c;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-submit:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .map-container {
+            grid-column: 1 / -1;
+            margin-top: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: #2ecc71;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                max-width: 700px;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .contact-info,
+            .contact-form {
+                padding: 1.5rem;
+            }
+            
+            .contact-method {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .contact-icon {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de chargement -->
+    <div class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <div id="navbar"></div>
+    
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Contactez-nous</h1>
+            <p>Une question, une suggestion ou une réservation ? Notre équipe est à votre écoute pour vous répondre dans les meilleurs délais.</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Informations de contact</h2>
+            
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-details">
+                    <h3>Adresse</h3>
+                    <p>123 Rue des Crêpes<br>75000 Paris, France</p>
+                </div>
+            </div>
+            
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-details">
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
+                    <p>Lun-Dim : 8h-20h</p>
+                </div>
+            </div>
+            
+            <div class="contact-method">
+                <div class="contact-icon">
+                    <i class="far fa-envelope"></i>
+                </div>
+                <div class="contact-details">
+                    <h3>Email</h3>
+                    <p><a href="mailto:contact@boutique-vicky.com">contact@boutique-vicky.com</a></p>
+                    <p>Réponse sous 24h</p>
+                </div>
+            </div>
+            
+            <div class="opening-hours">
+                <h3>Heures d'ouverture</h3>
+                <table class="hours-table">
+                    <tr>
+                        <td class="day">Lundi - Vendredi</td>
+                        <td class="hours">11h00 - 22h00</td>
+                    </tr>
+                    <tr>
+                        <td class="day">Samedi</td>
+                        <td class="hours">10h00 - 23h00</td>
+                    </tr>
+                    <tr>
+                        <td class="day">Dimanche</td>
+                        <td class="hours">10h00 - 21h00</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Pinterest">
+                    <i class="fab fa-pinterest-p"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h2>Envoyez-nous un message</h2>
+            
+            <div id="success-message" class="success-message">
+                Votre message a bien été envoyé ! Nous vous répondrons dans les plus brefs délais.
+            </div>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" name="phone" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Sujet *</label>
+                    <select id="subject" name="subject" class="form-control" required>
+                        <option value="" disabled selected>Sélectionnez un sujet</option>
+                        <option value="reservation">Réservation</option>
+                        <option value="information">Demande d'information</option>
+                        <option value="event">Événement privé</option>
+                        <option value="recrutement">Recrutement</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" class="form-control" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="far fa-paper-plane"></i> Envoyer le message
+                </button>
+            </form>
+        </div>
+        
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615509614!3d48.85837007928747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1620000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section" style="background: #f9f9f9; padding: 5rem 0;">
+        <div class="container">
+            <div class="section-title" style="text-align: center; margin-bottom: 3rem;">
+                <h2>Questions fréquentes</h2>
+                <p>Retrouvez les réponses aux questions les plus courantes</p>
+            </div>
+            
+            <div class="faq-container" style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #eee; border-radius: 5px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 1.1rem; color: #2c3e50;">
+                        <span>Quels sont vos horaires d'ouverture ?</span>
+                        <i class="fas fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white; border-top: 1px solid #eee;">
+                        <p style="padding: 1.5rem 0;">Notre boutique est ouverte du lundi au vendredi de 11h à 22h, le samedi de 10h à 23h et le dimanche de 10h à 21h. Les cuisines ferment 30 minutes avant la fermeture.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #eee; border-radius: 5px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 1.1rem; color: #2c3e50;">
+                        <span>Proposez-vous des options sans gluten ou végétariennes ?</span>
+                        <i class="fas fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white; border-top: 1px solid #eee;">
+                        <p style="padding: 1.5rem 0;">Oui, nous proposons plusieurs options sans gluten et végétariennes. Notre pâte à crêpe sans gluten est préparée avec un mélange de farines sans gluten, et nous avons une sélection de garnitures végétariennes. N'hésitez pas à demander à notre personnel pour des recommandations !</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #eee; border-radius: 5px; overflow: hidden;">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 1.1rem; color: #2c3e50;">
+                        <span>Puis-je réserver une table pour un grand groupe ?</span>
+                        <i class="fas fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white; border-top: 1px solid #eee;">
+                        <p style="padding: 1.5rem 0;">Absolument ! Nous acceptons les réservations pour les groupes jusqu'à 20 personnes. Pour les groupes plus importants ou les événements privés, veuillez nous contacter directement pour discuter des options disponibles. Nous vous recommandons de réserver à l'avance, surtout pour les week-ends.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Charger la navigation et le footer
+        $(function(){
+            $("#navbar").load("nav.html");
+            $("#footer").load("footer.html");
+            
+            // Initialisation du formulaire de contact
+            $("#contactForm").on("submit", function(e) {
+                e.preventDefault();
+                
+                // Ici, vous pourriez ajouter la logique d'envoi du formulaire
+                // Pour l'instant, on simule un envoi réussi
+                
+                // Afficher le message de succès
+                $("#success-message").fadeIn();
+                
+                // Réinitialiser le formulaire
+                this.reset();
+                
+                // Faire défiler jusqu'au message de succès
+                $('html, body').animate({
+                    scrollTop: $("#success-message").offset().top - 100
+                }, 500);
+                
+                // Cacher le message après 5 secondes
+                setTimeout(function() {
+                    $("#success-message").fadeOut();
+                }, 5000);
+            });
+            
+            // FAQ Accordion
+            $(".faq-question").on("click", function() {
+                const $answer = $(this).siblings(".faq-answer");
+                const $icon = $(this).find("i");
+                
+                // Fermer toutes les autres réponses
+                $(".faq-answer").not($answer).slideUp();
+                $(".faq-question i").not($icon).removeClass("fa-chevron-up").addClass("fa-chevron-down");
+                
+                // Basculer la réponse actuelle
+                $answer.slideToggle();
+                $icon.toggleClass("fa-chevron-down fa-chevron-up");
+            });
+        });
+        
+        // Chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.querySelector('.page-loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.page-loader').style.display = 'none';
+                }, 500);
+            }, 800);
+            
+            // Bouton retour en haut
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.display = 'block';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

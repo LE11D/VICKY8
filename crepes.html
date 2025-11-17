@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Vicky - Crêpes & Nems</title>
+    <meta name="description" content="Crêpes, pâte à crêpe et préparations gourmandes de la Boutique Vicky. Commande rapide et validation par WhatsApp." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">Boutique Vicky</div>
+
+            <nav class="nav">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="crepes.html">Crêpes / Nems</a></li>
+                    <li><a href="vetements.html">Vêtements</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <button class="cart-icon" id="openCart" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero spécifique crêpes -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1>Crêpes, pâte à crêpe & nems</h1>
+                <p>Retrouvez ici toutes vos préparations gourmandes : pâte prête, crêpes sucrées, blé noir, crêpe Suzette… et ajoutez-les directement à votre panier.</p>
+                <div class="hero-actions">
+                    <a href="#liste-crepes" class="btn btn-primary">Voir toutes les crêpes</a>
+                    <a href="vetements.html" class="btn btn-outline">Aller aux vêtements</a>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <span>Crêpes & Nems<br />Boutique Vicky</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste crêpes -->
+    <section id="liste-crepes" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos crêpes & préparations</h2>
+                <p>Toutes les crêpes de la boutique rassemblées sur une seule page.</p>
+            </div>
+
+            <div class="products-grid" id="crepesGrid">
+                <!-- Rempli par script.js (uniquement produits crêpes) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer simple -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> Boutique Vicky. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Panier -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Votre panier</h3>
+                <button class="cart-close" id="closeCart" aria-label="Fermer le panier">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-body" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Total :</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button class="btn btn-whatsapp" id="validateCart">
+                    <i class="fab fa-whatsapp"></i> Valider la commande sur WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Crêpes - Boutique Vicky</title>
+    <meta name="description" content="Découvrez notre sélection de délicieuses crêpes sucrées et salées, préparées avec des ingrédients frais et de qualité.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .menu-section {
+            padding: 5rem 0;
+        }
+        
+        .menu-category {
+            margin-bottom: 4rem;
+        }
+        
+        .menu-category h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .menu-category h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #e74c3c;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .menu-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .menu-item-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+        
+        .menu-item-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-item-ingredients {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .add-to-cart {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background: #c0392b;
+        }
+        
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #e74c3c;
+            background: transparent;
+            color: #e74c3c;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de chargement -->
+    <div class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <div id="navbar"></div>
+    
+    <!-- Bannière de la page -->
+    <section class="page-banner" style="background-image: url('../crêpe-suzette 7 a 3500.jpg');">
+        <div class="container">
+            <h1>Nos Crêpes</h1>
+            <p>Découvrez notre sélection de délices sucrés et salés</p>
+        </div>
+    </section>
+    
+    <!-- Section Menu -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">Tout voir</button>
+                <button class="filter-btn" data-filter="sucree">Sucrées</button>
+                <button class="filter-btn" data-filter="salee">Salées</button>
+                <button class="filter-btn" data-filter="speciale">Spécialités</button>
+            </div>
+            
+            <!-- Crêpes Sucrées -->
+            <div class="menu-category">
+                <h2>Crêpes Sucrées</h2>
+                <div class="menu-grid">
+                    <!-- Crêpe 1 -->
+                    <div class="menu-item" data-category="sucree">
+                        <img src="../crêpe au nutella 7 a  2500.jpeg" alt="Crêpe Nutella" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Crêpe Nutella</h3>
+                                <span class="menu-item-price">7,50 €</span>
+                            </div>
+                            <p class="menu-item-description">Une délicieuse crêpe garnie de Nutella fondant, saupoudrée de sucre glace.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine, œufs, lait, beurre, sel, Nutella</span>
+                                <button class="add-to-cart" data-product="Crêpe Nutella" data-price="7.50">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Crêpe 2 -->
+                    <div class="menu-item" data-category="sucree">
+                        <img src="../crepe de ble noir cacao 7 a 2500.jpeg" alt="Crêpe Chocolat-Noisette" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Chocolat-Noisette</h3>
+                                <span class="menu-item-price">8,00 €</span>
+                            </div>
+                            <p class="menu-item-description">Crêpe au chocolat noir et pâte de noisette, accompagnée de crème chantilly.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine de blé noir, œufs, lait, chocolat noir, pâte de noisette</span>
+                                <button class="add-to-cart" data-product="Crêpe Chocolat-Noisette" data-price="8.00">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                            <p class="menu-item-description">La classique crêpe au beurre fondant et sucre cristallisé, un délice simple et authentique.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine, œufs, lait, beurre, sucre</span>
+                                <button class="add-to-cart" data-product="Crêpe Beurre-Sucre" data-price="6.00">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Crêpes Salées -->
+            <div class="menu-category">
+                <h2>Crêpes Salées</h2>
+                <div class="menu-grid">
+                    <!-- Galette 1 -->
+                    <div class="menu-item" data-category="salee">
+                        <img src="https://images.unsplash.com/photo-1541015409466-d88d028d2382" alt="Galette Complète" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Galette Complète</h3>
+                                <span class="menu-item-price">9,50 €</span>
+                            </div>
+                            <p class="menu-item-description">Galette de blé noir garnie de jambon, d'œuf et d'emmental râpé.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine de blé noir, œuf, jambon, emmental, beurre</span>
+                                <button class="add-to-cart" data-product="Galette Complète" data-price="9.50">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Galette 2 -->
+                    <div class="menu-item" data-category="salee">
+                        <img src="https://images.unsplash.com/photo-1582716403824-944a0b1b79b6" alt="Galette Forestière" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Forestière</h3>
+                                <span class="menu-item-price">10,50 €</span>
+                            </div>
+                            <p class="menu-item-description">Galette aux champignons, lardons et crème fraîche.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine de blé noir, champignons, lardons, crème fraîche, oignons</span>
+                                <button class="add-to-cart" data-product="Galette Forestière" data-price="10.50">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Galette 3 -->
+                    <div class="menu-item" data-category="salee">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Galette Végétarienne" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Végétarienne</h3>
+                                <span class="menu-item-price">9,00 €</span>
+                            </div>
+                            <p class="menu-item-description">Galette aux légumes de saison, chèvre et miel.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine de blé noir, légumes de saison, fromage de chèvre, miel</span>
+                                <button class="add-to-cart" data-product="Galette Végétarienne" data-price="9.00">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spécialités -->
+            <div class="menu-category">
+                <h2>Nos Spécialités</h2>
+                <div class="menu-grid">
+                    <!-- Spécialité 1 -->
+                    <div class="menu-item" data-category="speciale">
+                        <img src="../crêpe-suzette 7 a 3500.jpg" alt="Crêpe Suzette" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Suzette</h3>
+                                <span class="menu-item-price">11,00 €</span>
+                            </div>
+                            <p class="menu-item-description">La célèbre crêpe flambée au Grand Marnier, zeste d'orange et beurre.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine, œufs, lait, beurre, orange, Grand Marnier</span>
+                                <button class="add-to-cart" data-product="Crêpe Suzette" data-price="11.00">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Spécialité 2 -->
+                    <div class="menu-item" data-category="speciale">
+                        <img src="https://images.unsplash.com/photo-1502301197179-65228ab57f78" alt="Crêpe Gourmande" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Gourmande</h3>
+                                <span class="menu-item-price">12,50 €</span>
+                            </div>
+                            <p class="menu-item-description">Crêpe fourrée à la glace vanille, coulis de chocolat, amandes effilées et chantilly.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Farine, œufs, lait, glace vanille, chocolat, amandes, crème</span>
+                                <button class="add-to-cart" data-product="Crêpe Gourmande" data-price="12.50">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Spécialité 3 -->
+                    <div class="menu-item" data-category="speciale">
+                        <img src="https://images.unsplash.com/photo 1509449719591-64c66d469aad" alt="Crêpe du Chef" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-title">Spéciale du Chef</h3>
+                                <span class="menu-item-price">13,50 €</span>
+                            </div>
+                            <p class="menu-item-description">La création du moment par notre chef, découvrez une association surprenante de saveurs.</p>
+                            <div class="menu-item-footer">
+                                <span class="menu-item-ingredients">Ingrédients frais et de saison</span>
+                                <button class="add-to-cart" data-product="Spéciale du Chef" data-price="13.50">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Boissons -->
+    <section class="drinks-section" style="background: #f9f9f9; padding: 4rem 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Boissons</h2>
+                <p>Pour accompagner vos crêpes à la perfection</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Boisson 1 -->
+                <div class="menu-item">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Cidre Brut (bolée)</h3>
+                            <span class="menu-item-price">4,50 €</span>
+                        </div>
+                        <p class="menu-item-description">Cidre de Bretagne AOP, la boisson traditionnelle des crêperies.</p>
+                        <div class="menu-item-footer">
+                            <button class="add-to-cart" data-product="Cidre Brut" data-price="4.50">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Boisson 2 -->
+                <div class="menu-item">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Jus de Pomme Artisanal</h3>
+                            <span class="menu-item-price">3,50 €</span>
+                        </div>
+                        <p class="menu-item-description">Jus de pomme pressé à froid, produit localement.</p>
+                        <div class="menu-item-footer">
+                            <button class="add-to-cart" data-product="Jus de Pomme Artisanal" data-price="3.50">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Boisson 3 -->
+                <div class="menu-item">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">Thé Glacé Maison</h3>
+                            <span class="menu-item-price">3,00 €</span>
+                        </div>
+                        <p class="menu-item-description">Thé glacé fait maison, parfumé aux fruits rouges.</p>
+                        <div class="menu-item-footer">
+                            <button class="add-to-cart" data-product="Thé Glacé Maison" data-price="3.00">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../Pâte a crêpe 7 a  2500.jpeg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 5rem 0;">
+        <div class="container">
+            <h2>Vous organisez un événement ?</h2>
+            <p>Découvrez nos formules traiteur et faites voyager vos invités en Bretagne le temps d'un repas.</p>
+            <a href="contact.html" class="btn btn-primary">Demander un devis</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Charger la navigation et le footer
+        $(function(){
+            $("#navbar").load("nav.html");
+            $("#footer").load("footer.html");
+        });
+        
+        // Filtrage des catégories
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    menuItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Gestion du panier
+            let cartCount = 0;
+            const cartCountElement = document.querySelector('.cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    const price = parseFloat(this.getAttribute('data-price'));
+                    
+                    // Mettre à jour le compteur du panier
+                    cartCount++;
+                    if (cartCountElement) {
+                        cartCountElement.textContent = cartCount;
+                    }
+                    
+                    // Animation d'ajout au panier
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Ajouté';
+                    this.style.backgroundColor = '#27ae60';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.backgroundColor = '';
+                    }, 1500);
+                    
+                    // Ici, vous pourriez ajouter la logique pour stocker l'article dans le panier
+                    console.log(`Ajouté au panier: ${product} - ${price}€`);
+                });
+            });
+            
+            // Chargement de la page
+            setTimeout(function() {
+                document.querySelector('.page-loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.page-loader').style.display = 'none';
+                }, 500);
+            }, 800);
+            
+            // Bouton retour en haut
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.display = 'block';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

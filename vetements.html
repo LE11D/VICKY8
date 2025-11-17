@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Vicky - Vêtements</title>
+    <meta name="description" content="Sélection de vêtements tendance de la Boutique Vicky. Commande rapide et validation par WhatsApp." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">Boutique Vicky</div>
+
+            <nav class="nav">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="crepes.html">Crêpes / Nems</a></li>
+                    <li><a href="vetements.html">Vêtements</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <button class="cart-icon" id="openCart" aria-label="Ouvrir le panier">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero spécifique vêtements -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1>Vêtements tendance Boutique Vicky</h1>
+                <p>Découvrez une petite collection de pièces modernes pour accompagner vos moments gourmands.</p>
+                <div class="hero-actions">
+                    <a href="#liste-vetements" class="btn btn-primary">Voir tous les vêtements</a>
+                    <a href="crepes.html" class="btn btn-outline">Voir les crêpes / nems</a>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <span>Mode & Style<br />Boutique Vicky</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste vêtements -->
+    <section id="liste-vetements" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos vêtements</h2>
+                <p>Une sélection de quelques articles pour illustrer votre boutique.</p>
+            </div>
+
+            <div class="products-grid" id="vetementsGrid">
+                <!-- Rempli par script.js (uniquement produits vêtements) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer simple -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> Boutique Vicky. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Panier -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Votre panier</h3>
+                <button class="cart-close" id="closeCart" aria-label="Fermer le panier">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-body" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Total :</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button class="btn btn-whatsapp" id="validateCart">
+                    <i class="fab fa-whatsapp"></i> Valider la commande sur WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
